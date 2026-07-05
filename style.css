@@ -1,0 +1,857 @@
+/* ===========================
+   CSS VARIABLES & RESET
+   =========================== */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --pink-light:   #fff0f5;
+  --pink-soft:    #ffb8d0;
+  --pink-mid:     #f472a8;
+  --rose-gold:    #d4878c;
+  --rose-deep:    #c2566f;
+  --blush:        #ffe4ed;
+  --cream:        #fff7f9;
+  --text-dark:    #3d1a24;
+  --text-mid:     #7a3d52;
+  --text-light:   #c8849a;
+
+  --font-display: 'Playfair Display', serif;
+  --font-script:  'Dancing Script', cursive;
+  --font-body:    'Lato', sans-serif;
+
+  --shadow-soft:  0 8px 40px rgba(212, 135, 140, 0.25);
+  --shadow-card:  0 20px 60px rgba(194, 86, 111, 0.2);
+  --radius-lg:    24px;
+  --radius-card:  20px;
+}
+
+html, body {
+  height: 100%;
+  font-family: var(--font-body);
+  background: var(--pink-light);
+  overflow: hidden;
+}
+
+/* ===========================
+   FLOATING PETALS
+   =========================== */
+.petals-container {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.petal {
+  position: absolute;
+  top: -60px;
+  font-size: 1.2rem;
+  opacity: 0;
+  animation: fall linear infinite;
+  user-select: none;
+}
+
+@keyframes fall {
+  0%   { transform: translateY(-60px) rotate(0deg) scale(1);   opacity: 0.8; }
+  80%  { opacity: 0.6; }
+  100% { transform: translateY(110vh) rotate(360deg) scale(0.7); opacity: 0; }
+}
+
+/* ===========================
+   INTRO SCREEN
+   =========================== */
+.intro-screen {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+  background: linear-gradient(145deg, #fff0f5 0%, #ffd6e7 50%, #ffe8f0 100%);
+}
+
+.intro-content {
+  text-align: center;
+  padding: 2.5rem;
+  animation: fadeUp 1s ease both;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.heart-icon {
+  font-size: 3.5rem;
+  animation: heartbeat 1.4s ease-in-out infinite;
+  display: block;
+  margin-bottom: 1.2rem;
+}
+
+@keyframes heartbeat {
+  0%, 100% { transform: scale(1); }
+  15%      { transform: scale(1.25); }
+  30%      { transform: scale(1); }
+  45%      { transform: scale(1.15); }
+}
+
+.intro-from {
+  font-family: var(--font-script);
+  font-size: 1.1rem;
+  color: var(--text-light);
+  letter-spacing: 0.08em;
+  margin-bottom: 0.3rem;
+}
+
+.intro-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.8rem, 8vw, 5rem);
+  color: var(--text-dark);
+  line-height: 1.1;
+  margin-bottom: 1rem;
+}
+
+.name {
+  color: var(--rose-deep);
+  font-style: italic;
+}
+
+.name-big {
+  color: var(--rose-deep);
+  font-style: italic;
+  background: linear-gradient(135deg, var(--rose-deep), var(--pink-mid));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.intro-sub {
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  font-weight: 300;
+  color: var(--text-mid);
+  margin-bottom: 2.5rem;
+  line-height: 1.6;
+}
+
+/* Start Button */
+.btn-start {
+  position: relative;
+  padding: 1rem 2.8rem;
+  border: none;
+  border-radius: 50px;
+  background: linear-gradient(135deg, var(--pink-mid), var(--rose-deep));
+  color: #fff;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 400;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  box-shadow: 0 8px 30px rgba(194, 86, 111, 0.45);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  overflow: hidden;
+}
+
+.btn-start:hover {
+  transform: translateY(-3px) scale(1.03);
+  box-shadow: 0 14px 40px rgba(194, 86, 111, 0.5);
+}
+
+.btn-start:active {
+  transform: translateY(0);
+}
+
+.btn-sparkle {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  font-size: 0.9rem;
+  animation: spin 3s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ===========================
+   MAIN APP
+   =========================== */
+.app {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  background: linear-gradient(160deg, #fff0f5 0%, #ffdce9 60%, #ffeef4 100%);
+  padding: 1.5rem;
+  z-index: 10;
+}
+
+/* Progress Bar */
+.progress-bar-wrap {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: rgba(244, 114, 168, 0.2);
+  z-index: 20;
+}
+
+.progress-bar {
+  height: 100%;
+  background: linear-gradient(90deg, var(--pink-mid), var(--rose-deep));
+  border-radius: 0 2px 2px 0;
+  transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 0 8px rgba(244, 114, 168, 0.5);
+}
+
+/* Card Counter */
+.card-counter {
+  position: fixed;
+  top: 16px;
+  right: 20px;
+  font-family: var(--font-script);
+  font-size: 1rem;
+  color: var(--text-light);
+  z-index: 20;
+}
+
+/* Card Stage */
+.card-stage {
+  perspective: 1200px;
+  width: min(420px, 90vw);
+}
+
+.card {
+  position: relative;
+  width: 100%;
+  background: rgba(255,255,255, 0.72);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+  border: 1px solid rgba(255, 184, 208, 0.4);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  min-height: 300px;
+  max-height: 65vh; /* Prevent card from exceeding screen height */
+  display: flex;
+  flex-direction: column;
+  padding: 2rem 1rem;
+  overflow: hidden;
+  transition: transform 0.15s ease;
+}
+
+.card:hover {
+  transform: translateY(-4px) rotate(0.3deg);
+}
+
+/* Card shimmer */
+.card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-card);
+  background: linear-gradient(135deg,
+    rgba(255,255,255,0.5) 0%,
+    rgba(255,220,233,0.15) 50%,
+    rgba(255,255,255,0) 100%);
+  pointer-events: none;
+}
+
+.card-inner {
+  text-align: center;
+  animation: cardReveal 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  overflow-y: auto; /* Enable scrolling for long text */
+  padding: 0 1rem;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+/* Custom scrollbar for card */
+.card-inner::-webkit-scrollbar {
+  width: 6px;
+}
+.card-inner::-webkit-scrollbar-track {
+  background: rgba(255, 184, 208, 0.15);
+  border-radius: 10px;
+}
+.card-inner::-webkit-scrollbar-thumb {
+  background: var(--pink-soft);
+  border-radius: 10px;
+}
+
+@keyframes cardReveal {
+  from { opacity: 0; transform: scale(0.85) translateY(15px); }
+  to   { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.card-number {
+  font-family: var(--font-script);
+  font-size: 0.95rem;
+  color: var(--text-light);
+  margin-bottom: 0.8rem;
+  letter-spacing: 0.1em;
+  flex-shrink: 0;
+}
+
+.card-icon {
+  font-size: 1.4rem; /* Adjusted for text titles */
+  font-weight: 600;
+  color: var(--rose-deep);
+  margin-bottom: 1rem;
+  display: block;
+  flex-shrink: 0;
+  animation: iconBounce 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) 0.1s both;
+}
+
+@keyframes iconBounce {
+  from { transform: scale(0) rotate(-15deg); }
+  to   { transform: scale(1) rotate(0deg); }
+}
+
+.card-text {
+  font-family: var(--font-body); /* Changed to body font for readability */
+  font-size: clamp(0.95rem, 2.5vw, 1.1rem); /* Smaller font for long paragraphs */
+  color: var(--text-dark);
+  line-height: 1.6;
+  font-weight: 400;
+  padding-bottom: 1rem; /* Space at bottom of scroll */
+}
+
+/* ===========================
+   NAV BUTTONS
+   =========================== */
+.nav-buttons {
+  display: flex;
+  gap: 1rem;
+}
+
+.btn-nav {
+  padding: 0.7rem 1.8rem;
+  border: 1.5px solid var(--pink-soft);
+  border-radius: 50px;
+  background: rgba(255,255,255,0.6);
+  color: var(--rose-deep);
+  font-family: var(--font-body);
+  font-size: 0.88rem;
+  font-weight: 400;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  backdrop-filter: blur(6px);
+}
+
+.btn-nav:hover {
+  background: white;
+  box-shadow: 0 6px 20px rgba(194, 86, 111, 0.2);
+  transform: translateY(-2px);
+}
+
+.btn-nav:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.btn-next {
+  background: linear-gradient(135deg, var(--pink-mid), var(--rose-deep));
+  color: white;
+  border-color: transparent;
+  box-shadow: 0 6px 20px rgba(194, 86, 111, 0.3);
+}
+
+.btn-next:hover {
+  background: linear-gradient(135deg, #f08bb9, var(--rose-deep));
+  box-shadow: 0 10px 28px rgba(194, 86, 111, 0.4);
+}
+
+/* ===========================
+   DOT INDICATORS
+   =========================== */
+.dots {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--pink-soft);
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.dot.active {
+  background: var(--rose-deep);
+  transform: scale(1.4);
+  width: 18px;
+  border-radius: 4px;
+}
+
+/* ===========================
+   FINAL SCREEN
+   =========================== */
+.final-screen {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+  background: linear-gradient(145deg, #fff0f5 0%, #ffd6e7 50%, #ffe8f0 100%);
+}
+
+.final-content {
+  text-align: center;
+  padding: 2.5rem;
+  max-width: 520px;
+  animation: fadeUp 0.8s ease both;
+}
+
+.final-hearts {
+  font-size: 3.5rem;
+  animation: heartbeat 1.4s ease-in-out infinite;
+  display: block;
+  margin-bottom: 1.5rem;
+}
+
+.final-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 6vw, 2.8rem);
+  color: var(--text-dark);
+  margin-bottom: 1.2rem;
+  font-style: italic;
+}
+
+.final-message {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 300;
+  color: var(--text-mid);
+  line-height: 1.8;
+  margin-bottom: 1.5rem;
+}
+
+.final-message em {
+  font-style: italic;
+  color: var(--rose-deep);
+  font-weight: 400;
+}
+
+.final-sign {
+  font-family: var(--font-script);
+  font-size: 1.1rem;
+  color: var(--text-light);
+  margin-bottom: 2rem;
+}
+
+.final-sign strong {
+  color: var(--rose-deep);
+}
+
+.btn-restart {
+  padding: 0.75rem 2.2rem;
+  border: 1.5px solid var(--pink-soft);
+  border-radius: 50px;
+  background: rgba(255,255,255,0.6);
+  color: var(--rose-deep);
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  backdrop-filter: blur(6px);
+}
+
+.btn-restart:hover {
+  background: white;
+  box-shadow: 0 6px 20px rgba(194, 86, 111, 0.2);
+  transform: translateY(-2px);
+}
+
+/* Confetti */
+.confetti-container {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 5;
+}
+
+.confetti-piece {
+  position: absolute;
+  top: -20px;
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  animation: confettiFall linear forwards;
+  opacity: 0.9;
+}
+
+@keyframes confettiFall {
+  to {
+    transform: translateY(110vh) rotate(720deg);
+    opacity: 0;
+  }
+}
+
+/* ===========================
+   TRANSITION UTILITIES
+   =========================== */
+.screen-fade-out {
+  animation: fadeOut 0.5s ease forwards;
+}
+
+@keyframes fadeOut {
+  to { opacity: 0; pointer-events: none; }
+}
+
+.screen-fade-in {
+  animation: fadeIn 0.6s ease forwards;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* ===========================
+   EASTER EGG HEART BUTTON
+   =========================== */
+.easter-heart-btn {
+  position: fixed;
+  z-index: 100;
+  background: rgba(255, 255, 255, 0.75);
+  border: 1.5px solid rgba(255, 184, 208, 0.5);
+  border-radius: 50px;
+  padding: 0.55rem 1rem 0.55rem 0.8rem;
+  font-size: 1.35rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  box-shadow: 0 6px 24px rgba(194, 86, 111, 0.2);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  /* position transition handled by JS */
+  transition:
+    top    0.7s cubic-bezier(0.34, 1.3, 0.64, 1),
+    left   0.7s cubic-bezier(0.34, 1.3, 0.64, 1),
+    transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 0.2s ease;
+  animation: easterEntrance 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) 1.5s both;
+}
+
+@keyframes easterEntrance {
+  from { transform: scale(0) rotate(-20deg); opacity: 0; }
+  to   { transform: scale(1) rotate(0deg);  opacity: 1; }
+}
+
+.easter-heart-btn:hover {
+  transform: scale(1.12) rotate(-3deg);
+  box-shadow: 0 10px 32px rgba(194, 86, 111, 0.35);
+}
+
+.easter-heart-btn:active {
+  transform: scale(0.94);
+}
+
+/* Wiggle animation triggered by JS */
+.easter-heart-btn.wiggle {
+  animation: wiggle 0.45s cubic-bezier(0.36, 0.07, 0.19, 0.97);
+}
+
+@keyframes wiggle {
+  0%,100% { transform: rotate(0deg) scale(1); }
+  20%     { transform: rotate(-12deg) scale(1.18); }
+  40%     { transform: rotate(10deg) scale(1.12); }
+  60%     { transform: rotate(-8deg) scale(1.08); }
+  80%     { transform: rotate(5deg) scale(1.04); }
+}
+
+.easter-hint {
+  font-family: var(--font-script);
+  font-size: 0.78rem;
+  color: var(--text-light);
+  white-space: nowrap;
+  transition: opacity 0.3s ease;
+}
+
+/* Hide hint after first click (set by JS) */
+.easter-hint.hidden { display: none; }
+
+/* ===========================
+   EASTER EGG POPUP
+   =========================== */
+.easter-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(61, 26, 36, 0.35);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.easter-overlay.show {
+  opacity: 1;
+  pointer-events: all;
+}
+
+.easter-popup {
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(255, 184, 208, 0.5);
+  border-radius: 24px;
+  padding: 2.5rem 2.8rem;
+  max-width: min(400px, 88vw);
+  text-align: center;
+  box-shadow: 0 24px 64px rgba(194, 86, 111, 0.3);
+  backdrop-filter: blur(16px);
+  transform: scale(0.8) translateY(20px);
+  transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.easter-overlay.show .easter-popup {
+  transform: scale(1) translateY(0);
+}
+
+.easter-popup-heart {
+  font-size: 2.6rem;
+  display: block;
+  margin-bottom: 1rem;
+  animation: heartbeat 1.4s ease-in-out infinite;
+}
+
+.easter-popup-msg {
+  font-family: var(--font-display);
+  font-size: clamp(1.1rem, 4vw, 1.5rem);
+  color: var(--text-dark);
+  font-style: italic;
+  line-height: 1.55;
+  margin-bottom: 1.6rem;
+  min-height: 3em;
+  /* Typing effect helper */
+  transition: opacity 0.2s ease;
+}
+
+.easter-popup-msg.fading { opacity: 0; }
+
+.easter-close-btn {
+  font-family: var(--font-body);
+  font-size: 0.82rem;
+  color: var(--text-light);
+  background: none;
+  border: none;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transition: color 0.2s ease;
+}
+
+.easter-close-btn:hover { color: var(--rose-deep); }
+
+/* Floating mini hearts that burst on click */
+.mini-heart {
+  position: fixed;
+  pointer-events: none;
+  font-size: 1.2rem;
+  z-index: 300;
+  animation: floatUp 1s ease forwards;
+}
+
+@keyframes floatUp {
+  0%   { transform: translate(0, 0) scale(1);   opacity: 1; }
+  100% { transform: translate(var(--tx), -80px) scale(0.5); opacity: 0; }
+}
+
+/* ===========================
+   FINAL ACTIONS (restart + QR)
+   =========================== */
+.final-actions {
+  display: flex;
+  gap: 0.75rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.btn-qr {
+  padding: 0.75rem 1.8rem;
+  border: 1.5px solid var(--pink-soft);
+  border-radius: 50px;
+  background: linear-gradient(135deg, var(--pink-mid), var(--rose-deep));
+  color: white;
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 6px 20px rgba(194, 86, 111, 0.3);
+}
+
+.btn-qr:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 28px rgba(194, 86, 111, 0.45);
+}
+
+/* ===========================
+   QR CODE MODAL
+   =========================== */
+.qr-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(61, 26, 36, 0.45);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  z-index: 500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.qr-overlay.show {
+  opacity: 1;
+  pointer-events: all;
+}
+
+.qr-modal {
+  position: relative;
+  background: rgba(255, 255, 255, 0.95);
+  border: 1px solid rgba(255, 184, 208, 0.5);
+  border-radius: 28px;
+  padding: 2.2rem 2.5rem 2rem;
+  max-width: min(380px, 90vw);
+  width: 100%;
+  text-align: center;
+  box-shadow: 0 30px 80px rgba(194, 86, 111, 0.28);
+  transform: scale(0.8) translateY(24px);
+  transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.qr-overlay.show .qr-modal {
+  transform: scale(1) translateY(0);
+}
+
+.qr-modal-close {
+  position: absolute;
+  top: 14px;
+  right: 18px;
+  background: none;
+  border: none;
+  font-size: 1.1rem;
+  color: var(--text-light);
+  cursor: pointer;
+  transition: color 0.2s;
+  line-height: 1;
+}
+
+.qr-modal-close:hover { color: var(--rose-deep); }
+
+/* Heart frame wrapper */
+.qr-heart-frame {
+  position: relative;
+  width: 200px;
+  height: 200px;
+  margin: 0 auto 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.qr-heart-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  animation: heartbeat 2s ease-in-out infinite;
+}
+
+/* Pulsing pink glow behind QR */
+.qr-heart-frame::before {
+  content: '';
+  position: absolute;
+  inset: 20px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 184, 208, 0.25) 0%, transparent 70%);
+  animation: glowPulse 2s ease-in-out infinite;
+}
+
+@keyframes glowPulse {
+  0%, 100% { transform: scale(1);   opacity: 0.6; }
+  50%       { transform: scale(1.1); opacity: 1;   }
+}
+
+.qr-canvas-wrap {
+  position: relative;
+  z-index: 2;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 20px rgba(194, 86, 111, 0.2);
+}
+
+/* QRCode.js renders a canvas or img inside — style it */
+.qr-canvas-wrap canvas,
+.qr-canvas-wrap img {
+  display: block;
+  border-radius: 12px;
+}
+
+.qr-title {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  color: var(--text-dark);
+  font-style: italic;
+  margin-bottom: 0.4rem;
+}
+
+.qr-url {
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  color: var(--text-light);
+  word-break: break-all;
+  margin-bottom: 1.2rem;
+  background: var(--pink-light);
+  padding: 0.35rem 0.75rem;
+  border-radius: 8px;
+}
+
+.btn-download-qr {
+  padding: 0.65rem 1.8rem;
+  border: 1.5px solid var(--pink-soft);
+  border-radius: 50px;
+  background: rgba(255,255,255,0.7);
+  color: var(--rose-deep);
+  font-family: var(--font-body);
+  font-size: 0.88rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  backdrop-filter: blur(4px);
+}
+
+.btn-download-qr:hover {
+  background: white;
+  box-shadow: 0 6px 20px rgba(194, 86, 111, 0.2);
+  transform: translateY(-2px);
+}
+
+/* ===========================
+   RESPONSIVE
+   =========================== */
+@media (max-width: 480px) {
+  .card { min-height: 260px; padding: 2rem 1.5rem; }
+  .btn-nav { padding: 0.65rem 1.4rem; font-size: 0.82rem; }
+}
